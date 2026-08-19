@@ -1,0 +1,37 @@
+{
+  "$schema": "./schemas/ecc-install-config.schema.json",
+  "version": 1,
+  "target": "claude-project",
+  "profile": "core",
+  "include": [
+    "lang:ruby",
+    "framework:rails",
+    "lang:python",
+    "framework:django",
+    "lang:typescript",
+    "framework:react",
+    "framework:nextjs",
+    "capability:security",
+    "capability:database"
+  ],
+  "exclude": [
+    "capability:media",
+    "capability:content",
+    "capability:social",
+    "capability:prediction-markets",
+    "capability:ito-compute",
+    "capability:operators"
+  ],
+  "options": {
+    "intent": "code-review",
+    "stacks": ["ruby-on-rails", "python", "typescript"],
+    "notes": [
+      "Team code-review baseline. The 'core' profile is the review engine: rules/{ruby,python,typescript}/{coding-style,patterns,security,testing}.md, the *-reviewer agents (python/typescript/react/django/fastapi + generic code-reviewer & security-reviewer), the /*-review slash-commands, quality hooks (gateguard), and the verification/TDD/delivery-gate workflow.",
+      "The lang:*/framework:* includes add the review-reference skills the reviewers check against: coding-standards, api-design, error-handling, python-patterns, python-testing, fastapi-patterns, django-patterns, django-security, backend-patterns, frontend-patterns, react-patterns, react-testing, nestjs-patterns, prisma-patterns. capability:security adds security-review; capability:database adds database-migrations + postgres/redis/prisma review references.",
+      "Rails has no dedicated reviewer agent or pattern skill in ECC. Review Rails via the generic code-reviewer agent + rules/ruby/*.",
+      "GRANULARITY LIMIT: ECC's framework-language pattern skills ship as ONE monolithic module - any single lang:* / framework:* include pulls all of them (coding-standards and api-design live here too, which is why they are included via the stacks rather than cherry-picked). Per-language isolation is not supported by the installer.",
+      "LEANER ALTERNATIVE (~104 skills, but LOSES coding-standards + api-design): drop every lang:*/framework:* line and keep only capability:security + capability:database - relies purely on reviewer agents + language rules.",
+      "Apply:  node scripts/install-apply.js --config ecc-install.json    (preview first: node scripts/install-plan.js --config ecc-install.json)"
+    ]
+  }
+}
